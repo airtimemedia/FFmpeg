@@ -177,7 +177,7 @@ foreach(ARCH ${ARCHS})
   file(GLOB_RECURSE ffmpeg_sources src *.c *.h *.s)
   add_custom_command(
     OUTPUT ${libavcodec_arch_file} ${libavformat_arch_file} ${libavutil_arch_file} ${libswscale_arch_file} ${libswresample_arch_file} ${libavfilter_arch_file}
-    COMMAND ${CMAKE_COMMAND} -E env ${FFMPEG_APPLE_ENV_CLEANUP_ARGS} make V=1 # add V=1 for verbose output
+    COMMAND ${CMAKE_COMMAND} -E env ${FFMPEG_APPLE_ENV_CLEANUP_ARGS} make -j${parallel_jobs} V=1 # add V=1 for verbose output
     COMMAND ${CMAKE_COMMAND} -E env ${FFMPEG_APPLE_ENV_CLEANUP_ARGS} make install-headers
     DEPENDS ffmpeg_configure_${ARCH} ${ffmpeg_sources}
     WORKING_DIRECTORY ${ffmpeg_binary_dir}
