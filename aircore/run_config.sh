@@ -43,7 +43,6 @@ elif [ "$OS" = ios ] ; then
 fi
 
 CONFIG_OPTS="\
---tempprefix=./ffconf \
 --disable-iconv \
 --disable-bzlib \
 --disable-doc \
